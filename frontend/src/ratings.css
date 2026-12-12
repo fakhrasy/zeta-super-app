@@ -1,0 +1,169 @@
+/* Rating & tip (v2.6) — palet Pasar Pagi: kertas hangat #FAF6EF,
+   hijau daun #0E6B4F, oranye bata #C2410C. Target sentuh min. 44px. */
+
+/* --- Tip untuk driver: pilihan nominal --- */
+.tip-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tip-chip {
+  min-height: 44px;
+  min-width: 76px;
+  padding: 10px 14px;
+  border: 1px solid #d6cfc2;
+  border-radius: 12px;
+  background: #fff;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.tip-chip:hover {
+  border-color: #0e6b4f;
+}
+
+.tip-chip-active {
+  border-color: #0e6b4f;
+  background: #e7f2ec;
+  color: #0e6b4f;
+  box-shadow: 0 0 0 1px #0e6b4f inset;
+}
+
+/* --- Rating resto: lencana di kartu menu & panel checkout --- */
+.rating-badge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 2px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #92400e;
+}
+
+.rating-badge svg {
+  color: #c2410c;
+  fill: #c2410c;
+}
+
+/* Lencana "Belum ada ulasan": pakai var(--muted) — JANGAN hardcode hex.
+   Seluruh palet Tailwind dipetakan ke variabel tema di @theme (zeta.css):
+   kartu makanan berlatar var(--surface), jadi --muted memberi kontras
+   ≈5.6:1 (light) dan ≈7.7:1 (dark). Hex slate-500 (#64748b) justru
+   hanya 2.7:1 di permukaan dark. */
+.rating-badge-empty {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.rating-resto-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.rating-resto-link:hover {
+  color: #0e6b4f;
+}
+
+.rating-reviews-toggle {
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: #0e6b4f;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* --- Daftar ulasan resto --- */
+.rating-reviews {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rating-review {
+  padding: 10px 12px;
+  border: 1px solid #e7e0d3;
+  border-radius: 12px;
+  background: #faf6ef;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.rating-review p {
+  margin: 0;
+}
+
+.rating-review p + p {
+  margin-top: 2px;
+}
+
+.rating-review strong {
+  color: var(--ink);
+}
+
+.rating-reply {
+  color: #0e6b4f;
+}
+
+.rating-reviews-block {
+  margin: 20px 0 8px;
+}
+
+.rating-reviews-block h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.rating-empty {
+  margin: 16px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.rating-menu-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 4px 0 8px;
+}
+
+/* --- Tip di riwayat pesanan (OrdersPanel) --- */
+.rating-fare-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.rating-tip-note {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0e6b4f;
+}

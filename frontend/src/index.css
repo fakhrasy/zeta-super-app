@@ -1,0 +1,472 @@
+/* V1 (v2.6.19) — URUTAN LAYER GLOBAL. Pernyataan @layer ini HARUS
+   tinggal di file entry ini (dimuat pertama lewat <link> di zeta.php),
+   BUKAN di chunk dashboard: urutan layer ditentukan oleh kemunculan
+   pertama di seluruh dokumen, dan reset Astryx (`@layer reset` di
+   chunk dashboard yang dimuat belakangan) selama ini jatuh SETELAH
+   layer `utilities` Tailwind — akibatnya preflight Astryx
+   (`:where(button){background-color:transparent}`) menimpa utilitas
+   `bg-[var(--dash-accent)]` dan semua tombol primer dashboard jadi
+   tak terlihat. Dengan deklarasi ini `reset`/`astryx-*` berada
+   SEBELUM `utilities`, sesuai urutan yang dideklarasikan Astryx
+   sendiri (reset → astryx-base → astryx-theme, prioritas terendah).
+   Urutan relatif Tailwind (properties → theme → base → components →
+   utilities) tidak berubah; aplikasi user di `/` tidak punya aturan
+   di layer reset/astryx-*, jadi tampilannya tidak berubah. Sebagai
+   pengaman kedua, dashboard.css juga punya aturan primer tanpa layer
+   (selalu menang atas aturan ber-layer). */
+@layer reset, astryx-base, astryx-theme, properties, theme, base, components, utilities;
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import "./zeta.css";
+/* Font self-host: Plus Jakarta Sans (variable, latin) di public/fonts/.
+   Satu file mencakup bobot 400-800; fallback system-ui tetap dipertahankan. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/PlusJakartaSans.woff2") format("woff2");
+}
+@layer base {
+  *, *::before, *::after {box-sizing: border-box;}
+  body {margin:0;}
+  #root {min-height:100vh;}
+}
+/* Permukaan browser yang tidak digambar: seleksi teks + karet mengikuti palet. */
+::selection {background:color-mix(in srgb, var(--brand) 22%, transparent);color:var(--ink);}
+input, textarea {caret-color:var(--brand);}
+.leaflet-container {overflow:hidden;max-width:100%;contain:paint layout;}
+.bg-zeta {background-color:var(--brand);color:var(--on-brand);}
+.text-zeta {color:var(--brand);}
+.border-zeta {border-color:var(--brand);}
+
+
+/* ZETA identity — "Pasar Pagi": kertas hangat, hijau daun, aksen oranye bata. */
+:root {
+  --page:#FAF6EF; --surface:#fff; --soft:#F1EDE2; --ink:#1B2320;
+  --muted:#5C6B62; --line:#E7E0D2; --line-strong:#9A8F7A;
+  --brand:#0E6B4F; --brand-hover:#0A523C; --brand-soft:#E2F0E9;
+  --on-brand:#fff; --hero:#F1EDE2; --solid:#14231D; --on-solid:#fff;
+  --accent:#C2410C; --accent-hover:#9A3412; --accent-ink:#fff; --accent-soft:#FDEEE3;
+  --focus:#0E6B4F;
+  --shadow-overlay:0 24px 70px rgba(20,35,29,.16);
+  --shadow-soft:0 12px 36px rgba(20,35,29,.09);
+}
+:root[data-theme="dark"] {
+  --page:#182420; --surface:#233729; --soft:#2A4232; --ink:#F7F4EA;
+  --muted:#C3D1C6; --line:#3E5647; --line-strong:#87A08F;
+  --brand:#4CC38A; --brand-hover:#6FD3A4; --brand-soft:#234332;
+  --on-brand:#0C1F16; --hero:#1B2B21; --solid:#F7F4EA; --on-solid:#182420;
+  --accent:#FB923C; --accent-hover:#FFA06E; --accent-ink:#1F1206; --accent-soft:#3D2C1E;
+  --focus:#6FD3A4;
+}
+body {background-color:var(--page);}
+.z-header {border-color:color-mix(in srgb,var(--brand) 18%,var(--line));box-shadow:0 14px 50px rgba(20,35,29,.09);}
+.z-header::before {background:color-mix(in srgb,var(--surface) 88%,transparent);}
+.zeta-brand-mark {width:2.45rem;height:2.45rem;display:grid;place-items:center;border-radius:.9rem;background:var(--brand);box-shadow:0 7px 22px rgba(14,107,79,.3);flex:0 0 auto;}
+.zeta-brand-mark svg {width:1.8rem;height:1.8rem;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}
+/* Logo ZETA baru (v2.6.3): Z hijau + matahari oranye, PNG transparan — tanpa
+   latar/wrapper apa pun agar tampil baik di tema warm maupun putih/gelap. */
+.zeta-brand-logo {height:2.45rem;width:auto;display:block;flex:0 0 auto;}
+/* Lockup wordmark v2.6.4: [logo Z] + "eta" hijau tebal = satu kata "Zeta".
+   align-items:baseline menyatukan garis dasar teks dengan alas Z; ukuran teks
+   dipilih agar puncak "t" (0,66em di Plus Jakarta Sans) sejajar puncak Z
+   (≈0,78 × tinggi logo); margin kiri negatif merapatkan "eta" ke Z karena
+   sisi kanan PNG transparan. var(--brand) = #0E6B4F di tema warm. */
+.z-wordmark {display:flex;align-items:baseline;gap:0;white-space:nowrap;}
+.zeta-brand-name {font-size:2.9rem;line-height:1;font-weight:850;letter-spacing:-.01em;color:var(--brand);margin-left:-.25rem;}
+/* Lockup kecil v2.6.4 untuk bar atas modal (AuthModal, CartDrawer): pola sama
+   seperti lockup header (.z-wordmark + .zeta-brand-logo + .zeta-brand-name),
+   diskalakan proporsional (logo 2rem, "eta" 2.35rem) agar pas di bar modal. */
+.z-wordmark--sm .zeta-brand-logo {height:2rem;}
+.z-wordmark--sm .zeta-brand-name {font-size:2.35rem;margin-left:-.2rem;}
+.z-header-main {gap:1.15rem;}
+.z-search {min-height:3.15rem;box-shadow:inset 0 1px 2px rgba(20,35,29,.03);}
+.z-tabs button[aria-current] {background:var(--brand);box-shadow:0 7px 18px rgba(14,107,79,.2);}
+.z-hero {position:relative;isolation:isolate;}
+.z-hero-photo {border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 70px rgba(20,35,29,.2);}
+.z-hero-photo::after {content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(20,35,29,.14),transparent 45%,rgba(20,35,29,.10));pointer-events:none;}
+.z-hero-photo img {transition:transform .8s ease;}
+.z-hero-photo:hover img {transform:scale(1.025);}
+.z-hero h1 {text-wrap:balance;}
+.z-services>button,.z-food-card,.z-product,.z-wallet-strip {box-shadow:0 8px 28px rgba(20,35,29,.05);}
+.z-services>button {background:color-mix(in srgb,var(--surface) 78%,var(--brand-soft));}
+.z-services>button:hover {box-shadow:0 14px 32px rgba(14,107,79,.14);}
+.z-service-icon {background:var(--brand-soft);color:var(--brand);}
+.z-button {background:var(--brand);color:var(--on-brand);box-shadow:0 8px 22px rgba(14,107,79,.25);}
+.z-button-accent {background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 22px rgba(194,65,12,.25);}
+.z-button:hover {background:var(--brand-hover);transform:translateY(-1px);}
+.z-button-accent:hover {background:var(--accent-hover);transform:translateY(-1px);}
+.z-footer {background:color-mix(in srgb,var(--surface) 86%,var(--brand-soft));border-color:var(--line);box-shadow:0 12px 40px rgba(20,35,29,.05);}
+.z-footer-brand {display:inline-flex;}
+.z-popover {box-shadow:0 20px 55px rgba(20,35,29,.18);border-color:var(--line);}
+:where(button,a,input,summary):focus-visible {outline-color:var(--brand);}
+@media(max-width:639px) {
+ .zeta-brand-mark {width:2.15rem;height:2.15rem;border-radius:.75rem;}
+ .zeta-brand-logo {height:2.15rem;}
+ .zeta-brand-name {font-size:2.5rem;margin-left:-.2rem;}
+ .z-hero-photo {aspect-ratio:4/3;border-radius:1.35rem;}
+ .z-services {gap:.55rem;}
+ .z-services>button {padding:.8rem .35rem;}
+}
+
+/* Tombol Chat mengambang (FloatingChat.tsx, di-portal ke document.body dan
+   dirender SELALU, termasuk untuk tamu). Aturan ini dulu di operations.css,
+   yang hanya dimuat saat pengguna login (Operations.tsx, React.lazy) —
+   akibatnya tamu melihat tombol tanpa style. Dipindah ke sini (index.css,
+   di-import main.tsx) pada v2.6.2 agar selalu dimuat. JANGAN pindah kembali. */
+/* v2.6.1 Fix 3: dock menampung pill chat + tombol ciut. Posisi dinaikkan
+   (bottom 28px desktop / 24px mobile) agar sejajar dengan padding bawah
+   <main> (6rem, AppMain) sehingga tidak menutupi CTA/kartu saat konten
+   digulir sampai bawah; tepi atas dock (±80px dari bawah) tetap di bawah
+   pill LIVE TRACKING (bottom-24 = 96px, z-40) jadi keduanya tidak
+   bertumpuk. Hierarki z-index: header 30 < tracking pill 40 < dock chat 45
+   < popover 60 < ops-overlay 2000 < tracking modal 2300 < panel chat 2400
+   < map overlay 2600 < global error 3000 < call screen 3100. */
+.z-floating-chat-dock {
+  position: fixed;
+  right: 28px;
+  bottom: max(28px, calc(env(safe-area-inset-bottom) + 8px));
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* REVISI chat-fix (16 Nov 2026): aturan body[data-zeta-akun] yang dulu
+   menaikkan dock ke bottom 140px di /akun* DIHAPUS — fakhri minta posisi
+   dock chat di halaman akun SAMA PERSIS seperti di home (bottom 28px,
+   viewport-fixed). Supaya tombol di ujung bawah konten akun — mis.
+   "Simpan ulasan" — tidak tertutup dock 28px, ruang bawahnya dipindah ke
+   konten: .ops.z-container di operations.css (padding-bottom 6rem, sama
+   seperti <main>). Jangan naikkan dock lagi. */
+.z-floating-chat-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 20px;
+  border-radius: 28px;
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 6px 24px rgba(20,35,29,.25);
+  font: 600 14px inherit;
+  cursor: pointer;
+}
+.z-floating-chat-button--collapsed {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+.z-floating-chat-collapse {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 6px 24px rgba(20,35,29,.25);
+  cursor: pointer;
+}
+.z-floating-chat-collapse:hover {
+  background: var(--brand-hover);
+}
+.z-floating-chat-button:hover {
+  background: var(--brand-hover);
+}
+.z-floating-chat-button:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 4px;
+}
+.z-floating-chat-count {
+  position: absolute;
+  right: -3px;
+  top: -7px;
+  background: #c84529;
+  color: white;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 20px;
+  padding: 2px 5px;
+  font-size: 12px;
+  border: 2px solid white;
+}
+.z-floating-chat-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2400;
+}
+.z-floating-chat-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(13,28,24,.45);
+}
+.z-floating-chat-panel.ops {
+  position: absolute;
+  right: 24px;
+  bottom: 88px;
+  width: min(850px, calc(100vw - 48px));
+  height: min(700px, calc(100dvh - 112px));
+  padding: 0;
+  margin: 0;
+  border-radius: 16px;
+  background: var(--surface, #fff);
+  box-shadow: 0 16px 70px #153e3333;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border, #ddd);
+}
+.z-floating-chat-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border, #ddd);
+  flex-shrink: 0;
+}
+.z-floating-chat-title small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.z-floating-chat-panel .z-messenger {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  grid-template-columns: 270px minmax(0, 1fr);
+}
+.z-floating-chat-panel .z-chat-sidebar > header {
+  padding-top: 12px;
+}
+.z-floating-chat-panel .z-chat-compose {
+  padding: 8px 12px;
+}
+.z-floating-chat-panel .z-chat-messages {
+  padding: 14px;
+}
+@media (max-width: 700px) {
+  .z-floating-chat-dock {
+    right: 20px;
+    bottom: max(24px, calc(env(safe-area-inset-bottom) + 8px));
+  }
+  .z-floating-chat-panel.ops {
+    right: 8px;
+    bottom: 8px;
+    width: calc(100vw - 16px);
+    height: calc(100dvh - 16px);
+    max-height: none;
+  }
+  .z-floating-chat-panel .z-messenger {
+    grid-template-columns: 1fr;
+  }
+  .z-floating-chat-title {
+    padding: 10px 14px;
+  }
+}
+
+/* ==========================================================================
+   Gaya halaman layanan (Ride / Send / Food) — PINDAH dari operations.css
+   (v2.6.6). AKAR PENYEBAB image-9: aturan-aturan ini dulu hanya ada di
+   operations.css, yang di-import HANYA oleh Operations.tsx — dan App.tsx
+   hanya me-render <Operations> untuk pengguna yang sudah masuk
+   ({currentUser && ...}). Sementara RideService / SendService / FoodService
+   dirender AppMain untuk SEMUA orang termasuk tamu, lewat lazy chunk
+   terpisah. Akibatnya tamu membuka halaman Ride tanpa satu pun aturan di
+   bawah ini: LocationSearch tampil sebagai HTML polos tanpa kotak input,
+   tanpa tombol "Cari" hijau, dan tombol "Atur peta" FreeMap kehilangan
+   posisinya. Kelas bug yang sama dengan tombol chat mengambang di v2.6.2
+   (lihat komentar .z-floating-chat-dock di atas): aturan yang dipakai
+   komponen publik WAJIB tinggal di index.css (di-import main.tsx, selalu
+   dimuat), BUKAN di operations.css. JANGAN pindah kembali.
+   Mencakup: .z-location-* (LocationSearch, dipakai Ride/Send/Food),
+   .z-route-warning (Ride/Send/Food), .z-map-wrap/.z-map-activate/
+   .z-map-collapse/.z-map-overlay/.z-map-expanded (FreeMap).
+   Catatan HP (<=639px): .z-location-row tetap flex satu baris — input
+   flex:1 min-width:0 mengecil, tombol "Cari" tidak menyusut (flex-shrink:0).
+   ========================================================================== */
+.z-map-wrap {
+  min-width: 0;
+  width: 100%;
+  position: relative;
+}
+.z-map-wrap:fullscreen {
+  width: 100vw;
+  height: 100dvh;
+  background: white;
+}
+.z-map-wrap:fullscreen > div[style] {
+  height: 100dvh !important;
+}
+.z-map-wrap {
+  isolation: isolate;
+  z-index: 0;
+}
+.z-map-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  background: rgba(13,28,24,.8);
+  padding: 12px;
+  display: grid;
+  place-items: center;
+}
+.z-map-expanded {
+  width: 100%;
+  max-width: 1800px;
+  min-width: 0;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px;
+}
+.z-map-expanded-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+}
+.z-map-expanded-heading button {
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.z-map-expanded .leaflet-container {
+  width: 100% !important;
+}
+.z-map-overlay .z-map-wrap {
+  transition: none;
+}
+.z-location-search label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.z-location-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  margin-top: 8px;
+  background: var(--surface);
+}
+.z-location-row input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  padding: 7px 0;
+  outline: none;
+  color: var(--ink);
+}
+.z-location-row:focus-within {
+  outline: 2px solid var(--brand);
+}
+.z-location-row button {
+  display: flex;
+  flex-shrink: 0;
+  gap: 5px;
+  align-items: center;
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.z-location-row > svg {
+  flex-shrink: 0;
+}
+.z-location-search p {
+  font-size: 12px;
+  margin-top: 8px;
+}
+.z-location-results {
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  margin-top: 8px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.z-location-results button {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.z-location-results button:hover {
+  background: var(--brand-soft);
+}
+.z-location-results small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.z-route-warning {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+}
+.z-tracking-modal {
+  z-index: 2300 !important;
+  background: rgba(13, 28, 24, 0.78) !important;
+  backdrop-filter: blur(6px);
+}
+.z-map-activate {
+  position: absolute;
+  /* Kanan atas, DI BAWAH kontrol zoom Leaflet: zoom +/- menempati
+     ~10-70px dari atas peta, jadi tombol mulai di 92px agar tombol "+"
+     tidak pernah tertutup, dan label marker di kiri atas tetap terlihat.
+     PENTING: left HARUS auto — elemen absolute dengan left DAN right
+     terisi sekaligus dan width:auto akan meregang selebar wadah; itulah
+     yang dulu membuat tombol ini tampil sebagai bar putih selebar peta
+     di atas (left:10px dari aturan lama + right:10px dari class Tailwind
+     right-2.5 di JSX). Nilai top/right di sini sengaja sama dengan class
+     Tailwind di FreeMap.tsx (top-[92px] right-2.5) supaya tombol tetap
+     di tempat yang benar walau salah satunya tidak termuat. */
+  top: 92px;
+  right: 10px;
+  left: auto;
+  width: auto;
+  z-index: 450;
+  background: var(--surface);
+  color: var(--brand);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  box-shadow: 0 2px 6px #0002;
+}
+.z-map-collapse {
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 4px 6px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.z-map-wrap button {
+  min-height: 0 !important;
+  min-width: 0 !important;
+}
+.z-map-wrap .leaflet-control {
+  z-index: 400;
+}

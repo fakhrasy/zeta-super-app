@@ -1,0 +1,55 @@
+/* Gaya baru v2.6: filter lanjutan katalog + flash sale harian. Pasar Pagi:
+   kertas hangat #FAF6EF, hijau daun #0E6B4F, oranye bata #C2410C. */
+
+/* --- Filter lanjutan katalog --- */
+.z-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0 4px}
+.z-filter-field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.z-filter-field label{font-weight:600}
+.z-filter-field input,.z-filter-field select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font:inherit;color:var(--ink)}
+.z-filter-field input{width:130px}
+/* v2.6: placeholder harus memenuhi kontras WCAG AA (dulu warna default terang ~2.3:1). */
+.z-filter-field input::placeholder{color:var(--muted)}
+.z-filter-field select{max-width:190px}
+.z-filter-hint{font-size:12px;color:var(--muted);align-self:center}
+.z-filter-reset{margin-left:auto}
+
+/* --- Badge FLASH SALE di kartu katalog --- */
+.z-flash-badge{position:absolute;left:8px;bottom:8px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 8px;border-radius:999px}
+
+/* --- Flash sale beranda --- */
+.z-flash-sale{margin:20px 0} /* v2.6: bukan kartu — wadah luar tanpa border agar kartu flash di dalamnya tidak bersarang (impeccable: nested-cards) */
+/* v2.6.1 Fix 2: banner murni CSS bermerek ZETA (Pasar Pagi: hijau #0E6B4F /
+   oranye #C2410C). Gambar stok elektronik lama dihapus — isinya teks
+   placeholder "E-COMMERCE SITE LOGO" dan harga dolar ($699/$999), tidak
+   cocok dengan situs Rupiah. Tanpa <img> sama sekali. */
+.z-flash-banner{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;overflow:hidden;border-radius:16px;padding:22px 22px 20px;color:#fff;background:linear-gradient(100deg,#0E6B4F 0%,#0a5c44 48%,#C2410C 100%)}
+.z-flash-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 180px at 85% -40%,rgba(255,255,255,.22),transparent 70%),radial-gradient(300px 160px at 8% 115%,rgba(255,255,255,.14),transparent 70%);pointer-events:none}
+.z-flash-banner-copy{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0}
+.z-flash-banner-kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffe9d6}
+.z-flash-banner-title{font-size:clamp(28px,6vw,44px);line-height:1.05;font-weight:800;letter-spacing:.02em}
+.z-flash-banner-sub{font-size:13px;color:#f3efe6}
+.z-flash-countdown{position:relative;display:flex;align-items:center;gap:6px;background:rgba(20,16,10,.85);color:#fff;font-weight:700;font-variant-numeric:tabular-nums;padding:8px 12px;border-radius:999px;font-size:14px;white-space:nowrap}
+@media (max-width:720px){.z-flash-banner{flex-direction:column;align-items:flex-start;padding:18px 16px}.z-flash-countdown{align-self:flex-start}}
+.z-flash-body{padding:16px 0 0}
+.z-flash-body .z-section-heading{margin-bottom:4px}
+.z-flash-note{color:var(--muted);font-size:14px;margin:0 0 14px}
+.z-flash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.z-flash-grid{grid-template-columns:1fr}}
+.z-flash-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.z-flash-card h3{font-size:15px;margin:0;line-height:1.35}
+.z-flash-seller{font-size:13px;color:var(--muted)}
+.z-flash-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.z-flash-price strong{color:var(--brand);font-size:17px}
+.z-flash-price del{color:var(--muted);font-size:13px} /* v2.6: #8a8172 hanya 3.8:1, --muted 5.6:1 (WCAG AA) */
+.z-flash-quota{font-size:13px;color:var(--muted)}
+.z-flash-bar{height:6px;border-radius:999px;background:var(--soft);overflow:hidden}
+.z-flash-bar i{display:block;height:100%;background:var(--accent)}
+.z-flash-card .z-button{margin-top:auto;min-height:44px;justify-content:center}
+.z-flash-ended{padding:20px 16px;text-align:left}
+.z-flash-ended h2{margin:0 0 6px}
+.z-flash-ended p{margin:0;color:var(--muted)}
+
+/* --- Foto produk di kartu flash sale (v2.6.24) --- */
+.z-flash-media{position:relative;background:var(--soft);border-radius:10px;overflow:hidden;aspect-ratio:4/3}
+.z-flash-media img{display:block;width:100%;height:100%;object-fit:cover}
+.z-flash-media-fallback{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--muted)}

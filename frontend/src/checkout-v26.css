@@ -1,0 +1,157 @@
+/* v2.6 — gaya checkout multi-toko (pesanan dipecah per toko).
+   Warna mengikuti Pasar Pagi: kertas hangat #FAF6EF, hijau daun
+   #0E6B4F, oranye bakar #C2410C. */
+
+/* Baris subtotal + ongkir di bawah tiap kartu toko. */
+.z26-store-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 1rem;
+  border-top: 1px solid var(--line, #e7e0d2);
+  background: var(--soft);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.z26-store-totals strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.z26-store-totals .z26-free {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* Pemberitahuan pemisahan pesanan di panel konfirmasi checkout. */
+.z26-split-note {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.375rem;
+  background: var(--accent-soft);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--accent);
+}
+.z26-split-note svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: var(--accent);
+}
+
+/* Baris per toko di rincian harga panel checkout. */
+.z26-store-row {
+  padding: 0.375rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+.z26-store-row:last-of-type {
+  border-bottom: 0;
+}
+
+/* Kartu grup pesanan di layar sukses checkout. */
+.z26-group-card {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  overflow: hidden;
+  text-align: left;
+}
+.z26-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.625rem 0.875rem;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.z26-group-head strong {
+  color: var(--ink);
+}
+
+/* Satu pesanan pecahan di dalam grup. */
+.z26-order-row {
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.75rem;
+}
+.z26-order-row:last-child {
+  border-bottom: 0;
+}
+.z26-order-row .z26-order-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.z26-order-row .z26-order-code {
+  font-family: ui-monospace, monospace;
+  color: var(--muted);
+}
+.z26-order-row .z26-order-total {
+  font-weight: 700;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Hitung mundur batas bayar 30 menit per pesanan. */
+.z26-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.z26-countdown.z26-expired {
+  color: #dc2626;
+}
+
+/* Tombol bayar per pesanan (target sentuh min. 44px, mengikuti v2.5). */
+.z26-pay-btn {
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+  border-radius: 0.375rem;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.z26-pay-btn:hover {
+  background: var(--brand-hover);
+}
+.z26-pay-btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Strip grup di kartu riwayat pesanan (ActiveOrdersSheet). */
+.z26-group-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: -0.25rem -0.25rem 0.5rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.5rem;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.z26-group-strip strong {
+  color: var(--brand);
+}
+.z26-grouped-card {
+  border-color: var(--line-strong) !important;
+}

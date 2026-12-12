@@ -1,0 +1,6 @@
+{
+  "name": "ZETA: Zero-risk Electronic Trade Application",
+  "description": "Super-app belanja terpadu ZETA dengan fitur on-demand harian, proteksi escrow Zero-Risk, dan sistem operasional multi-peran.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
