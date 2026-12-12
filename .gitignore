@@ -127,11 +127,12 @@ _modules/*
 
 /frontend/node_modules/
 /writable/zeta.sqlite*
-.env
 
-# ZETA GitHub private import (23 Nov 2026)
+# ZETA
 **/node_modules/
-tests/
-phpunit.dist.xml
+frontend/dist/
+public/build/
 graphify-out/
 *.zip
+*.sqlite
+*.sqlite3
