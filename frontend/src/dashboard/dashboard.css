@@ -1,0 +1,213 @@
+/* Token dashboard ZETA — Zeta Hijau (v2.6.20, dulu Kosku v2.6.19). File ini hanya dimuat
+   DashboardApp, jadi tidak menyentuh tampilan user.
+   SATU-SATUNYA sumber kebenaran token --dash-* — komponen dashboard
+   memakai token ini (var(--dash-...)), bukan literal warna.
+   Aturan Hallmark: semua warna lewat token di :root, tanpa literal
+   warna di luar blok token. */
+:root {
+  --dash-page: #FAF6EF;
+  --dash-sidebar: #0A4A36;
+  --dash-sidebar-active: #0E6B4F;
+  --dash-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --dash-sidebar-text: #CBD5E1;
+  --dash-sidebar-text-active: #FFFFFF;
+  --dash-sidebar-group: #CBD5E1; /* v2.6.20: #94A3B8 di sidebar gelap hanya 4.0:1 — naik ke #CBD5E1 (6.9:1) */
+  --dash-accent: #0E6B4F;
+  --dash-accent-hover: #C2410C;
+  --dash-card: #FFFFFF;
+  --dash-border: #E5E7EB;
+  --dash-text: #0F172A;
+  --dash-muted: #64748B;
+  --dash-label: #5F6B7A; /* v2.6.20: #6B7280 di kertas #FAF6EF hanya 4.49:1 — gelapkan ke #5F6B7A (5.04:1) */
+  --dash-radius: 12px;
+  --dash-font: "Plus Jakarta Sans", system-ui, sans-serif;
+  /* Alias lama (kompatibilitas): nama lama tetap mengarah ke token baru. */
+  --dash-ink: var(--dash-text);
+  --dash-line: var(--dash-border);
+  --status-ok: #16A34A;
+  --status-wait: #EAB308;
+  --status-bad: #DC2626;
+  --status-draft: #9CA3AF;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Font dashboard: Plus Jakarta Sans (sudah dibundel di public/fonts/). */
+.dash {
+  font-family: var(--dash-font);
+}
+
+/* Dashboard ZETA SELALU TERANG (v2.6.20, perbaikan kontras).
+   Tema Astryx memakai light-dark() untuk warna teks (--color-text-primary
+   dkk.) dan `[data-astryx-media="dark"]` menimpa token teks/aksen jadi
+   putih — keduanya mengikuti prefers-color-scheme perangkat. Dashboard
+   ZETA tidak punya mode gelap (semua --dash-* berlatar muda), jadi di
+   perangkat dark-mode SEMUA teks polos (<p>, <h*>, <small> via prose
+   Astryx) jadi putih di atas latar muda dan tidak terbaca (laporan
+   fakhri 11:14 WIB, banner SLA). `color-scheme: light` di .dash
+   mengunci light-dark() ke nilai terang untuk seluruh isi dashboard;
+   pin token di bawah mengunci token teks/aksen Astryx ke nilai terang
+   yang sama, seandainya `[data-astryx-media="dark"]` muncul. Aturan
+   TANPA layer (seperti perbaikan V1) supaya selalu menang atas aturan
+   ber-layer Astryx. */
+.dash {
+  color-scheme: light;
+}
+
+.dash,
+.dash [data-astryx-media="dark"] {
+  --color-text-primary: #111111;
+  --color-text-secondary: #474747;
+  --color-text-accent: #111111;
+  --color-icon-primary: #111111;
+  --color-icon-secondary: #6a6a6a;
+  --color-accent: #0e6b4f;
+  --color-on-accent: #ffffff;
+}
+
+/* Koreksi font Astryx di layar sentuh kecil: generateThemeCSS menulis
+   ulang font Figtree dari tema netral di blok coarse-pointer
+   zeta-theme-built.css (di luar token override) — tanpa koreksi ini
+   komponen Astryx di HP/tablet jatuh ke Figtree. File hasil build
+   TIDAK diedit manual; koreksi tinggal di sini. */
+@media (width < 1024px) and (pointer: coarse) {
+  [data-astryx-theme="zeta-hijau"] {
+    --font-family-body: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-family-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+/* Fokus keyboard selalu terlihat (Hallmark Floor 6) — hijau aksen. */
+.dash :focus-visible {
+  outline: 2px solid var(--dash-accent);
+  outline-offset: 2px;
+}
+
+/* Astryx Button varian primary memakai token accent tema (hijau Zeta
+   dari zetaTheme); pastikan labelnya tetap terbaca di semua state. */
+.dash .astryx-button[data-variant="primary"] {
+  background-color: var(--dash-accent);
+  color: #ffffff;
+}
+
+.dash .astryx-button[data-variant="primary"]:hover {
+  background-color: var(--dash-accent-hover);
+}
+
+/* Perbaikan dialog konfirmasi (patch v2.6.23, 15 Nov 2026) — akar
+   penyebab TERBUKTI di browser (bukan tebakan), lewat CDP
+   getMatchedStylesForNode pada dialog "Selesaikan pesanan?":
+   preflight Tailwind v4 (`button { background-color: transparent }`,
+   `* { margin: 0; padding: 0 }`) tinggal di `@layer base`, sedangkan
+   gaya Astryx tinggal di `@layer astryx-base` — dan urutan layer
+   global di index.css menaruh `base` SETELAH `astryx-base`, jadi
+   preflight menang atas gaya Astryx meski selektor Astryx memakai
+   trik `:not(#\#)` (layer mengalahkan spesifisitas). Akibatnya:
+   (1) `<dialog>` kehilangan `margin: auto` bawaan Astryx sehingga
+   jatuh ke pojok kiri atas, bukan di tengah viewport;
+   (2) Astryx Button kehilangan `padding` (0px) sehingga label
+   "Ya, selesai" nempel ke tepi tombol dan huruf terakhir terpotong;
+   (3) varian secondary ("Belum") dan destructive ("Ya, tolak
+   pesanan") kehilangan latarnya (transparan, jadi teks telanjang).
+   Varian primary selamat karena sudah dipulihkan aturan TANPA layer
+   di atas — perbaikan ini memakai preseden yang sama: aturan TANPA
+   layer di file ini selalu menang atas aturan ber-layer apa pun.
+   Nilai yang dipulihkan BUKAN warna/desain baru, melainkan nilai
+   desain Astryx + tema zeta yang sudah ada (padding md, token
+   --color-neutral / --color-error-muted / --color-on-error-muted,
+   radius --radius-element). Berlaku untuk SEMUA Astryx Dialog dan
+   SEMUA Astryx Button di dalam `.dash`, jadi semua pemakaian
+   ConfirmDialog ikut benar; tidak mengubah logika, teks, atau tema.
+   Hipotesis awal "ancestor drawer ber-transform" TERBUKTI SALAH:
+   ConfirmDialog di-render sebagai saudara DetailDrawer (bukan di
+   dalamnya) dan <dialog> native memakai top layer yang kebal
+   terhadap transform ancestor — portal tidak diperlukan. */
+.dash .astryx-dialog {
+  margin: auto;
+}
+
+/* Judul dialog juga korban perang layer yang sama: padding container
+   dialog Astryx (`--astryx-dialog-padding` = spacing-4) dimatikan
+   preflight `* { padding: 0 }`, sehingga judul H2 menempel di tepi
+   kiri/atas kotak dialog dan huruf pertamanya terpotong sudut
+   membulat dialog. Isi (body) dan footer tidak kena karena sudah
+   punya `px-5` Tailwind sendiri — jadi padding dipulihkan HANYA di
+   header: atas spacing-4 (nilai desain container Astryx), kiri/kanan
+   spacing-5 supaya judul sejajar dengan teks isi dan tombol. */
+.dash .astryx-dialog-header {
+  padding: var(--spacing-4) var(--spacing-5) 0;
+}
+
+.dash .astryx-button {
+  padding-block: var(--spacing-2);
+  padding-inline: var(--spacing-3);
+  border-radius: var(--_button-radius, var(--radius-element));
+}
+
+.dash .astryx-button[data-variant="secondary"] {
+  background-color: var(--color-neutral);
+  color: var(--color-text-primary);
+}
+
+.dash .astryx-button[data-variant="destructive"] {
+  background-color: var(--color-error-muted);
+  color: var(--color-on-error-muted);
+}
+
+
+/* V1 (v2.6.19) — tombol primer Tailwind `bg-[var(--dash-accent)]`:
+   utilitas itu tinggal di layer `utilities` (index.css), sedangkan
+   reset Astryx (`@layer reset`, background button transparan) dimuat
+   belakangan lewat chunk dashboard, sehingga di urutan layer global
+   `reset` jatuh SETELAH `utilities` dan menimpa latar hijau tombol —
+   tombol primer jadi tak terlihat (teks putih di atas transparan).
+   Aturan TANPA layer di sini selalu menang atas aturan ber-layer
+   apa pun, jadi latar primer dipulihkan untuk SEMUA <button> di
+   dalam `.dash` — presedennya aturan `.astryx-button` di atas dan
+   koreksi font coarse-pointer di file ini. Hanya memulihkan latar
+   yang memang diminta class utilitasnya; tidak ada restyle.
+   Aturan hover dibatasi ke tombol yang memang memakai utilitas
+   `hover:bg-[var(--dash-accent-hover)]`, supaya tombol tanpa hover
+   tidak mendapat perilaku baru. */.dash button.bg-\[var\(--dash-accent\)\] {
+  background-color: var(--dash-accent);
+}
+
+.dash button.hover\:bg-\[var\(--dash-accent-hover\)\]:hover {
+  background-color: var(--dash-accent-hover);
+}
+
+/* Scrollbar sidebar: tipis, senada tema ZETA hijau — nav sidebar
+   scroll mandiri di dalam shell h-dvh, jadi scrollbar-nya harus
+   terlihat rapi, bukan scrollbar default yang tebal. */
+.dash .dash-sidebar-nav {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}
+
+.dash .dash-sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dash .dash-sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dash .dash-sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+}
+
+.dash .dash-sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Drawer/detail panel: animasi hanya transform + opacity. */
+@media (prefers-reduced-motion: reduce) {
+  .dash * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
