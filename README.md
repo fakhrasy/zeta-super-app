@@ -1,5 +1,9 @@
 # ZETA Super-App
 
+**English** · [Bahasa Indonesia](README.id.md)
+
+### 🚀 Live demo → [zetaapp.my.id](https://zetaapp.my.id)
+
 [![Live](https://img.shields.io/badge/live-zetaapp.my.id-brightgreen)](https://zetaapp.my.id)
 [![Backend](https://img.shields.io/badge/backend-CodeIgniter%204-red)](https://codeigniter.com)
 [![Frontend](https://img.shields.io/badge/frontend-React%20%2B%20TypeScript-61dafb)](https://react.dev)
